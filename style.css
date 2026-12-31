@@ -1,0 +1,102 @@
+/* Colores, radios y sombras de lorspi.com/marca. Si cambian allá, cámbialos aquí. */
+@font-face{font-family:Sen;src:url(/sen.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{
+  --background:40 20% 98%;--foreground:220 15% 15%;--muted-foreground:180 2% 26%;--border:220 10% 90%;--ring:220 15% 15%;
+  --superficie:#f4f4f5;--superficie-hover:#ebebed;
+  --shadow-card:0 2px 20px -4px hsl(220 15% 15%/.06);--shadow-card-hover:0 12px 40px -8px hsl(220 15% 15%/.12);
+  --radio:12px;--alto:15rem;color-scheme:light
+}
+.dark{
+  --background:220 15% 8%;--foreground:40 10% 95%;--muted-foreground:220 10% 72%;--border:220 15% 20%;--ring:40 10% 80%;
+  --superficie:#18181b;--superficie-hover:#1f1f23;color-scheme:dark
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:hsl(var(--background))}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:hsl(var(--background));color:hsl(var(--foreground));font:400 1rem/1.625 Sen,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p,ul{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit;text-underline-offset:.25em}
+:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:3px;border-radius:4px}
+.saltar{position:absolute;left:-99rem}
+.saltar:focus{left:1rem;top:1rem;z-index:9;background:hsl(var(--foreground));color:hsl(var(--background));padding:.75rem 1rem;border-radius:var(--radio)}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+header,main,footer{width:100%;max-width:76rem;margin-inline:auto;padding-inline:clamp(1.5rem,3vw,2rem)}
+header{display:flex;align-items:center;gap:1.5rem;height:4rem;font-size:.875rem;font-weight:500}
+.marca{display:inline-flex;align-items:center;gap:.75rem;margin-right:auto;min-height:2.75rem;font-size:1.125rem;font-weight:700;text-decoration:none}
+.marca i{width:2.25rem;height:2.25rem;background:currentColor;-webkit-mask:url(/img/cabeza.svg) center/contain no-repeat;mask:url(/img/cabeza.svg) center/contain no-repeat}
+.enlace{display:inline-flex;align-items:center;min-height:2.75rem;color:hsl(var(--muted-foreground));text-decoration:none;transition:color .2s}
+.enlace:hover{color:hsl(var(--foreground))}
+/* El mismo punto de lorspi.com, con un área de clic de 44 px */
+#tema{display:grid;place-items:center;width:2.75rem;height:2.75rem;margin-right:-.75rem;padding:0;background:none;border:0;cursor:pointer}
+#tema::before{content:"";width:1.25rem;height:1.25rem;border-radius:50%;background:hsl(var(--foreground));transition:opacity .2s,transform .2s}
+#tema:hover::before{opacity:.8}
+#tema:active::before{transform:scale(.95)}
+[hidden]{display:none!important}
+
+.intro{padding-block:clamp(2rem,6vw,4.5rem) clamp(2rem,4vw,3rem)}
+h1{font-size:clamp(2.25rem,5vw,3.5rem);line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.intro p{margin-top:1rem;max-width:60ch;font-size:1.125rem;color:hsl(var(--muted-foreground));text-wrap:pretty}
+
+/* Tarjetas: el enlace del título cubre toda la tarjeta */
+.cuadricula{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.tarjeta{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:var(--radio);background:var(--superficie);box-shadow:var(--shadow-card);transition:background-color .3s ease-out,box-shadow .3s ease-out}
+.ancha{grid-column:span 2}
+.arte{position:relative;height:var(--alto);overflow:hidden;background:#1a1d23;color:var(--c)}
+.arte svg{position:absolute;fill:currentColor}
+.fondo{width:34rem;height:34rem;left:42%;top:-15rem;opacity:.16}
+.simbolo{width:8rem;height:8rem;left:50%;top:50%;margin:-4rem;overflow:visible}
+.simbolo path,.simbolo{transform-origin:50% 50%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.texto{flex:1;display:flex;flex-direction:column;padding:1.25rem 1.25rem .75rem}
+h2{font-size:1.25rem;line-height:1.25;font-weight:700}
+h2 a{text-decoration:none}
+h2 a::after{content:"";position:absolute;inset:0}
+h2 a:focus-visible{outline:0}
+.tarjeta:has(h2 a:focus-visible){outline:2px solid hsl(var(--ring));outline-offset:3px}
+.texto p{margin-top:.5rem;max-width:48ch;font-size:.875rem;color:hsl(var(--muted-foreground));text-wrap:pretty}
+.pie{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:auto;padding-top:.75rem;min-height:3.5rem;font-size:.875rem}
+.pie b{display:inline-flex;align-items:center;gap:.5rem;font-weight:600}
+.pie svg{width:1.125rem;height:1.125rem;fill:currentColor;transition:transform .3s ease-out}
+.pie a{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;padding-inline:.5rem;margin-right:-.5rem;color:hsl(var(--muted-foreground));text-decoration:none;transition:color .2s}
+.pie a:hover{color:hsl(var(--foreground));text-decoration:underline}
+
+/* Un color por proyecto: el de su símbolo */
+.kora{--c:#febe00}
+.nori{--c:#308ce8}
+.tervo{--c:#84d35f}
+.kora .simbolo{left:23%}
+.kora img{position:absolute;left:46%;top:2.25rem;width:34rem;height:auto;border-radius:.625rem;box-shadow:0 0 0 1px #ffffff1f,0 1.5rem 3rem #0008;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.cartas{--c:#cf6e4b}
+.kintsugi .arte{background:radial-gradient(circle at 30% 22%,#3b6cb8,#1f3766 55%,#121d38)}
+.oro{fill:none;stroke:#e0bb6a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.titi img{width:100%;height:100%;object-fit:cover;object-position:50% 88%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.5rem;margin-top:auto;padding-block:3rem 2rem;font-size:.875rem;color:hsl(var(--muted-foreground))}
+footer span{margin-right:auto}
+
+@media (hover:hover){.tarjeta:hover{background:var(--superficie-hover);box-shadow:var(--shadow-card-hover)}}
+.tarjeta:is(:hover,:focus-within){
+  & b svg{transform:translateX(.25rem)}
+  &.kora .simbolo{transform:rotate(90deg)}
+  &.kora img{transform:translate(-.5rem,-.5rem)}
+  &.nori .simbolo{transform:rotate(90deg)}
+  /* Las cuatro hojas de Tervo se abren */
+  &.tervo path:nth-child(1){transform:translate(-12px,-12px)}
+  &.tervo path:nth-child(2){transform:translate(12px,12px)}
+  &.tervo path:nth-child(3){transform:translate(12px,-12px)}
+  &.tervo path:nth-child(4){transform:translate(-12px,12px)}
+  &.tervo .fondo path{transform:none}
+  &.cartas .simbolo{transform:rotate(-8deg) translate(-4px,-4px)}
+  /* El oro vuelve a recorrer la grieta */
+  &.kintsugi .simbolo .oro{stroke-dasharray:1;animation:oro 1s ease-out}
+  &.titi img{transform:scale(1.05)}
+}
+@keyframes oro{from{stroke-dashoffset:1}}
+@media (max-width:60rem){.cuadricula{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:36rem){
+  :root{--alto:13rem}
+  .cuadricula{grid-template-columns:minmax(0,1fr)}.ancha{grid-column:auto}
+  .kora img{left:50%;width:28rem}
+  .kora .simbolo{width:6.5rem;height:6.5rem;margin:-3.25rem;left:25%}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.tarjeta *{transform:none!important}}
