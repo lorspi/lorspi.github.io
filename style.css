@@ -92,7 +92,6 @@ h3 :is(a,button):focus-visible{outline:0}
 .banquito .arte{background:radial-gradient(circle at 90% 10%,#8668ff 0 30%,#7b5cff 30.2%)}
 .movil{position:absolute;right:1.5rem;top:2.25rem;width:8.5rem;height:auto;border-radius:1rem;box-shadow:0 1rem 2rem #0004;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .movil+.movil{right:11rem;top:4rem}
-.launcher .arte{background:radial-gradient(circle at 0 100%,#1d4a2c,transparent 60%),radial-gradient(circle at 100% 0,#5a4710,transparent 60%),#0d100e}
 .configurador .logo{width:auto;height:8.5rem}
 .gitsync .logo,.laporteria .logo{width:8rem}
 .laporteria .arte{background:linear-gradient(160deg,#e6f3f7,#b9dce7)}
