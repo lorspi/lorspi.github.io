@@ -13,7 +13,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:hsl(var(--background))}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:hsl(var(--background));color:hsl(var(--foreground));font:400 1rem/1.625 Sen,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,p,ul{margin:0;padding:0}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
 ul{list-style:none}
 a{color:inherit;text-underline-offset:.25em}
 :focus-visible{outline:2px solid hsl(var(--ring));outline-offset:3px;border-radius:4px}
@@ -38,6 +38,12 @@ header{display:flex;align-items:center;gap:1.5rem;height:4rem;font-size:.875rem;
 h1{font-size:clamp(2.25rem,5vw,3.5rem);line-height:1.1;font-weight:700;letter-spacing:-.02em}
 .intro p{margin-top:1rem;max-width:60ch;font-size:1.125rem;color:hsl(var(--muted-foreground));text-wrap:pretty}
 
+/* Categorías */
+section+section{margin-top:clamp(3rem,6vw,4.5rem)}
+.grupo{margin-bottom:1.25rem}
+.grupo h2{font-size:1.75rem;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.grupo p{margin-top:.25rem;color:hsl(var(--muted-foreground));text-wrap:pretty}
+
 /* Tarjetas: el enlace del título cubre toda la tarjeta */
 .cuadricula{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
 .tarjeta{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:var(--radio);background:var(--superficie);box-shadow:var(--shadow-card);transition:background-color .3s ease-out,box-shadow .3s ease-out}
@@ -48,11 +54,12 @@ h1{font-size:clamp(2.25rem,5vw,3.5rem);line-height:1.1;font-weight:700;letter-sp
 .simbolo{width:8rem;height:8rem;left:50%;top:50%;margin:-4rem;overflow:visible}
 .simbolo path,.simbolo{transform-origin:50% 50%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .texto{flex:1;display:flex;flex-direction:column;padding:1.25rem 1.25rem .75rem}
-h2{font-size:1.25rem;line-height:1.25;font-weight:700}
-h2 a{text-decoration:none}
-h2 a::after{content:"";position:absolute;inset:0}
-h2 a:focus-visible{outline:0}
-.tarjeta:has(h2 a:focus-visible){outline:2px solid hsl(var(--ring));outline-offset:3px}
+h3{font-size:1.25rem;line-height:1.25;font-weight:700}
+h3 a{text-decoration:none}
+h3 button{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+h3 :is(a,button)::after{content:"";position:absolute;inset:0}
+h3 :is(a,button):focus-visible{outline:0}
+.tarjeta:has(h3 :focus-visible){outline:2px solid hsl(var(--ring));outline-offset:3px}
 .texto p{margin-top:.5rem;max-width:48ch;font-size:.875rem;color:hsl(var(--muted-foreground));text-wrap:pretty}
 .pie{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:auto;padding-top:.75rem;min-height:3.5rem;font-size:.875rem}
 .pie b{display:inline-flex;align-items:center;gap:.5rem;font-weight:600}
@@ -62,19 +69,82 @@ h2 a:focus-visible{outline:0}
 
 /* El color de cada símbolo (--c) va en su tarjeta, en index.html */
 .kora .simbolo{left:23%}
-.kora img{position:absolute;left:46%;top:2.25rem;width:34rem;height:auto;border-radius:.625rem;box-shadow:0 0 0 1px #ffffff1f,0 1.5rem 3rem #0008;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+/* Captura que se asoma por la derecha en las tarjetas anchas */
+.captura{position:absolute;left:46%;top:2.25rem;width:34rem;height:auto;border-radius:.625rem;box-shadow:0 0 0 1px #ffffff1f,0 1.5rem 3rem #0008;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .kintsugi .arte{background:radial-gradient(circle at 30% 22%,#3b6cb8,#1f3766 55%,#121d38)}
 .oro{fill:none;stroke:#e0bb6a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .titi img{width:100%;height:100%;object-fit:cover;object-position:50% 88%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+/* SkillForge: los nombres de sus skills */
+.skills{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:.5rem;padding:1rem}
+.skills i{padding:.375rem .75rem;border-radius:99px;font-style:normal;font-size:.8125rem;font-weight:500;line-height:1.4;color:#f4f3f1;background:#2b303a;transition:background-color .3s,color .3s}
+.skills i:nth-child(4n+1){background:var(--c);color:#1a1d23}
+/* Claudegram: un aviso con el formato del README */
+.claudegram .arte{display:grid;place-items:center;padding:1rem;background:linear-gradient(160deg,#4a9cf0,#1f5fae)}
+.aviso{display:grid;gap:.4rem;width:100%;max-width:17rem;padding:.875rem;border-radius:12px 12px 12px 3px;background:#fff;color:#1a1d23;font-size:.8125rem;line-height:1.4;box-shadow:0 .75rem 2rem #0003;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.aviso pre{margin:0;padding:.5rem .6rem;border-radius:6px;background:#eef3f9;font:500 .75rem/1.5 ui-monospace,Consolas,monospace}
+/* Claude Quota Pace: su ícono y la barra de estado de VS Code */
+.pace .arte{background:#201e1c}
+.pace img{position:absolute;left:50%;top:calc(50% - .9rem);width:9rem;height:9rem;margin:-4.5rem;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.estado{position:absolute;inset:auto 0 0;padding:.35rem .875rem;background:#0078d4;color:#fff;font-size:.8125rem;line-height:1.4;text-align:right}
+
+.portada{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.logo{position:absolute;left:23%;top:50%;width:36%;height:auto;transform:translate(-50%,-50%)!important}
+.banquito .arte{background:radial-gradient(circle at 90% 10%,#8668ff 0 30%,#7b5cff 30.2%)}
+.movil{position:absolute;right:1.5rem;top:2.25rem;width:8.5rem;height:auto;border-radius:1rem;box-shadow:0 1rem 2rem #0004;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.movil+.movil{right:11rem;top:4rem}
+.launcher .arte{background:radial-gradient(circle at 0 100%,#1d4a2c,transparent 60%),radial-gradient(circle at 100% 0,#5a4710,transparent 60%),#0d100e}
+.configurador .logo{width:auto;height:8.5rem}
+.gitsync .logo,.laporteria .logo{width:8rem}
+.laporteria .arte{background:linear-gradient(160deg,#e6f3f7,#b9dce7)}
+.fintrack .arte{background:radial-gradient(circle at 50% 40%,#1d2a55,#0b0f22)}
+.icono-app{position:absolute;left:50%;top:50%;width:8rem;height:8rem;margin:-4rem;border-radius:1.75rem;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.trayecto .arte{background:#1f2937}
+.trayecto .movil{left:50%;right:auto;width:11rem;margin-left:-5.5rem}
+/* La cabeza sobre puntos, como en la portada de su ficha en lorspi.com */
+.cuenta .arte{background:radial-gradient(#febe0040 1.5px,transparent 2px) 0 0/14px 14px,#1a1d23}
+.cabeza{position:absolute;left:23%;top:50%;width:8.5rem;height:8.5rem;margin:-4.25rem;background:#fff;-webkit-mask:url(/img/cabeza.svg) center/contain no-repeat;mask:url(/img/cabeza.svg) center/contain no-repeat}
+
+/* Fichas de los proyectos privados */
+.ficha{width:min(56rem,100% - 2rem);max-width:none;max-height:calc(100dvh - 2rem);margin:auto;padding:0;overflow:hidden;border:0;border-radius:var(--radio);background:hsl(var(--background));color:inherit;box-shadow:0 2rem 6rem #0006}
+.ficha[open]{display:flex;flex-direction:column}
+.ficha::backdrop{background:#000a}
+:root:has(.ficha[open]){overflow:hidden}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem .75rem .75rem 1.5rem;border-bottom:1px solid hsl(var(--border))}
+.barra h2{font-size:1.25rem;line-height:1.25;font-weight:700;outline:0}
+.icono{flex:none;display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:var(--radio);background:none;color:inherit;cursor:pointer;transition:background-color .2s}
+.icono:hover{background:var(--superficie-hover)}
+.icono[aria-disabled=true]{opacity:.35;cursor:default;background:none}
+.icono svg{width:1.25rem;height:1.25rem;fill:currentColor}
+.izq{transform:scaleX(-1)}
+.cuerpo{overflow-y:auto;overscroll-behavior:contain;padding:1.5rem}
+.cuerpo>*{max-width:65ch}
+.cuerpo>.galeria{max-width:none}
+.cuerpo p{color:hsl(var(--muted-foreground));text-wrap:pretty}
+.cuerpo .resumen{font-size:1.125rem;color:inherit}
+.cuerpo h3{margin-top:2rem;font-size:1.125rem}
+.cuerpo h3+*,.cuerpo p+p{margin-top:.5rem}
+.cuerpo li{margin-top:.5rem;padding-left:1.25rem;position:relative;color:hsl(var(--muted-foreground))}
+.cuerpo li::before{content:"";position:absolute;left:.25rem;top:.65em;width:.375rem;height:.375rem;border-radius:50%;background:currentColor}
+.cuerpo strong{color:hsl(var(--foreground));font-weight:600}
+.cuerpo ul+p{margin-top:1rem}
+.cuerpo .nota{margin-top:2rem;padding:1rem;border-radius:var(--radio);background:var(--superficie)}
+.galeria{position:relative;margin-top:1.25rem}
+.tira{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-radius:var(--radio)}
+.tira::-webkit-scrollbar{display:none}
+.tira figure{flex:0 0 100%;scroll-snap-align:start}
+.tira img{display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:contain;border-radius:var(--radio);background:#111317;outline:1px solid hsl(var(--border));outline-offset:-1px}
+.tira figcaption{padding:.75rem 9.5rem 0 0;min-height:3.5rem;font-size:.875rem;line-height:1.4}
+.mandos{position:absolute;right:0;bottom:0;display:flex;align-items:center;height:3.25rem;font-size:.875rem;color:hsl(var(--muted-foreground))}
+.mandos span{margin-right:.25rem;font-variant-numeric:tabular-nums}
 
 footer{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.5rem;margin-top:auto;padding-block:3rem 2rem;font-size:.875rem;color:hsl(var(--muted-foreground))}
 footer span{margin-right:auto}
 
 @media (hover:hover){.tarjeta:hover{background:var(--superficie-hover);box-shadow:var(--shadow-card-hover)}}
 .tarjeta:is(:hover,:focus-within){
-  & b svg{transform:translateX(.25rem)}
+  &:not(.skillforge,.claudegram,.pace) b svg{transform:translateX(.25rem)}
   &.kora .simbolo{transform:rotate(90deg)}
-  &.kora img{transform:translate(-.5rem,-.5rem)}
+  & .captura{transform:translate(-.5rem,-.5rem)}
   &.nori .simbolo{transform:rotate(90deg)}
   /* Las cuatro hojas de Tervo se abren */
   &.tervo path:nth-child(1){transform:translate(-12px,-12px)}
@@ -86,13 +156,27 @@ footer span{margin-right:auto}
   /* El oro vuelve a recorrer la grieta */
   &.kintsugi .simbolo .oro{stroke-dasharray:1;animation:oro 1s ease-out}
   &.titi img{transform:scale(1.05)}
+  & .skills i{background:var(--c);color:#1a1d23}
+  & .aviso{transform:translateY(-.375rem)}
+  &.pace img{transform:scale(1.08)}
+  & .portada{transform:scale(1.05)}
+  & .icono-app{transform:scale(1.08)}
+  & .movil{transform:translateY(-.75rem)}
 }
 @keyframes oro{from{stroke-dashoffset:1}}
 @media (max-width:60rem){.cuadricula{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:36rem){
   :root{--alto:13rem}
   .cuadricula{grid-template-columns:minmax(0,1fr)}.ancha{grid-column:auto}
-  .kora img{left:50%;width:28rem}
+  .skills i:nth-child(n+7){display:none}
+  .captura{left:50%;width:28rem}
+  .cabeza{width:6.5rem;height:6.5rem;margin:-3.25rem;left:25%}
+  .configurador .logo{height:7rem;left:25%}
+  .gitsync .logo,.laporteria .logo{width:6.5rem;left:25%}
+  .banquito .logo{left:25%;width:40%}
+  .movil:has(+.movil){display:none}.movil+.movil{right:1rem;top:2.25rem}
+  .tira figcaption{padding-right:0;min-height:0}
+  .mandos{position:static;justify-content:flex-end}
   .kora .simbolo{width:6.5rem;height:6.5rem;margin:-3.25rem;left:25%}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.tarjeta *{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.tira{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.tarjeta *{transform:none!important}}
