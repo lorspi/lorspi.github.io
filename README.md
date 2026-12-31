@@ -8,9 +8,10 @@ Cada experimento se publica desde su propio repositorio. Los que usan GitHub Pag
 
 1. Copia una tarjeta (`<li class="tarjeta …">`) en `index.html`. Cambia los textos, los enlaces y el símbolo.
 2. Agrégalo también a los datos estructurados (`ld+json`) y a la descripción de la página, que nombra los proyectos.
-3. Dale su color en `style.css`: `--c`, junto a los demás.
+3. Pon el color de su símbolo en la misma tarjeta: `style="--c:#febe00"`.
 4. Si está en `lab.lorspi.com`, suma su dirección a `sitemap.xml`.
-5. Haz commit y push. Se publica en unos minutos.
+5. Si cambiaste `style.css` o `tema.js`, sube el número de `?v=` en `index.html` y `404.html`. Los navegadores guardan esos archivos unas horas y, sin ese cambio, mostrarían la versión anterior.
+6. Haz commit y push. Se publica en unos minutos.
 
 La cuadrícula tiene cuatro columnas. Una tarjeta con la clase `ancha` ocupa dos.
 
