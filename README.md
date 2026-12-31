@@ -7,7 +7,7 @@ Cada experimento se publica desde su propio repositorio. Los que usan GitHub Pag
 ## Agregar un experimento
 
 1. Copia una tarjeta (`<li class="tarjeta …">`) en la sección de `index.html` que le corresponda. Cambia los textos, los enlaces y el símbolo.
-2. Agrégalo también a los datos estructurados (`ld+json`).
+2. Agrégalo también a los datos estructurados (`ld+json`). Actualiza el número de proyectos en la descripción de la página, que aparece tres veces.
 3. Pon el color de su símbolo en la misma tarjeta: `style="--c:#febe00"`.
 4. Si está en `lab.lorspi.com`, suma su dirección a `sitemap.xml`.
 5. Si cambiaste `style.css`, `tema.js` o `fichas.js`, sube el número de `?v=` en `index.html` y `404.html`. Los navegadores guardan esos archivos unas horas y, sin ese cambio, mostrarían la versión anterior.
